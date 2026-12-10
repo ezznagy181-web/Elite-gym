@@ -1,0 +1,58 @@
+/* Printing receipts (FR-03) and reports (UC-08): only the .print-area is printed. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-area,
+  .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-only {
+    display: flex !important;
+  }
+  .receipt-print-head,
+  .report-print-head {
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid #d92d35;
+  }
+  .receipt-foot {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #555;
+  }
+  .modal-backdrop {
+    position: static;
+    background: none;
+    backdrop-filter: none;
+  }
+  .modal,
+  .card,
+  .stat-card {
+    box-shadow: none !important;
+  }
+  .stat-card {
+    min-height: 0 !important;
+    border: 1px solid #ddd;
+  }
+  .data-table th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .badge {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

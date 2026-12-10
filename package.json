@@ -1,0 +1,23 @@
+{
+  "name": "abu-homs-gym",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Abu Homs Gym - Website & Management System (React + Node.js/Express + SQLite)",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c red,gray \"npm run dev -w server\" \"npm run dev -w client\"",
+    "seed": "npm run seed -w server",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "type": "module"
+}
